@@ -26,10 +26,11 @@
               content = {
                 type = "luks";
                 name = "cryptroot";
-                extraOpenArgs = [
-                  "--allow-discards"
-                  "--perf-no_read_workqueue"
-                ];
+                settings = {
+                  allowDiscards = true;
+                  bypassWorkqueues = true;
+		              crypttabExtraOpts = [ "tpm2-device=auto" ];
+                };
                 content = {
                   type = "btrfs";
                   extraArgs = [
@@ -54,20 +55,10 @@
                         "noatime"
                         "discard=async"
                         "commit=120"
-                        "autodefrag"
                       ];
                     };
                     "@nix" = {
                       mountpoint = "/nix";
-                      mountOptions = [
-                        "compress=zstd:1"
-                        "noatime"
-                        "discard=async"
-                        "commit=120"
-                      ];
-                    };
-                    "@persist" = {
-                      mountpoint = "/persist";
                       mountOptions = [
                         "compress=zstd:1"
                         "noatime"
@@ -85,9 +76,8 @@
                       ];
                     };
                     "@swap" = {
-                      mountpoint = "/var/swap/";
+                      mountpoint = "/var/swap";
                       mountOptions = [
-                        "nodatacow"
                         "noatime"
                       ];
                       swap.swapfile.size = "8G";
