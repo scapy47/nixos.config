@@ -43,6 +43,8 @@
     };
   };
 
+  services.oo7.enable = true;
+
   services.flatpak = {
     enable = true;
   };
@@ -61,6 +63,8 @@
   programs.noctalia = {
     enable = true;
   };
+
+  programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
     bibata-cursors
