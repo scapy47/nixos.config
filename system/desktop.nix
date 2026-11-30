@@ -4,30 +4,32 @@
 
   services.greetd = {
     enable = true;
-    # settings = {
-    #   default_session = {
-    #     command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
-    #   };
-    # };
+     # settings = {
+     #   default_session = {
+     #     command = "${pkgs.greetd}/bin/agreety --cmd niri-session";
+     #   };
+     # };
   };
 
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
-      cursor.size = 24;
-      keyboard.layout = "us";
-    };
-    cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Modern-Ice";
+      cursor = {
+          theme = "Bibata-Modern-Ice";
+          size = 24;
+          path = pkgs.bibata-cursors;
+      };
+      output.scale = 1;
     };
   };
 
   services.upower.enable = true;
   services.libinput.enable = true;
 
-  xdg.portal = {
-    enable = true;
+  xdg = {
+    portal = {
+      enable = true;
+    };
   };
 
   security.rtkit.enable = true;
@@ -45,12 +47,14 @@
     enable = true;
   };
 
+  services.gvfs.enable = true;
+
   programs.appimage = {
     enable = true;
     binfmt = true;
   };
 
-  programs.niri = {
+  programs.umbriel = {
     enable = true;
   };
 
@@ -59,9 +63,10 @@
   };
 
   environment.systemPackages = with pkgs; [
-    xwayland-satellite
-    matugen
+    bibata-cursors
     wezterm
+    mpv
+    nautilus
   ];
 
 }
