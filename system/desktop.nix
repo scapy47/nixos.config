@@ -33,6 +33,7 @@
       config = {
         Umbriel = {
           default = [ "umbriel" "gnome" "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = [ "gnome" "gtk" ];
         };
       };
     };
