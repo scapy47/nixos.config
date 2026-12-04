@@ -28,7 +28,13 @@
 
   xdg = {
     portal = {
+      extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
       enable = true;
+      config = {
+        Umbriel = {
+          default = [ "umbriel" "gnome" "gtk" ];
+        };
+      };
     };
   };
 
