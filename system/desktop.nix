@@ -28,12 +28,15 @@
 
   xdg = {
     portal = {
-      extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
       enable = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-gtk
+      ];
       config = {
-        Umbriel = {
-          default = [ "umbriel" "gnome" "gtk" ];
-          "org.freedesktop.impl.portal.FileChooser" = [ "gnome" "gtk" ];
+        common = {
+          default = [ "umbriel" "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
         };
       };
     };
@@ -73,11 +76,25 @@
 
   programs.gamemode.enable = true;
 
+  systemd.user.services.polkit-agent = {
+    description = "PolicyKit Agent";
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    wantedBy = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
+  };
+
   environment.systemPackages = with pkgs; [
     bibata-cursors
     wezterm
     mpv
     nautilus
+    btop
   ];
 
 }
